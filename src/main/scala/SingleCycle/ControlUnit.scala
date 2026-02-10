@@ -74,26 +74,26 @@ class ControlUnit extends Module {
     is(Opcode.JAL) {
       io.reg_write := true.B
       io.jump      := true.B
-      io.alu_op    := "b00".U
+      io.alu_op    := "b11".U
     }
-
     is(Opcode.JALR) { 
-      io.reg_write := true.B
-      io.alu_src   := true.B
-      io.jump      := true.B
-      io.alu_op    := "b00".U
-    }
-    is(Opcode.LUI) {
   io.reg_write := true.B
   io.alu_src   := true.B
-  io.alu_op    := "b11".U   // special code for U-type
+  io.jump      := true.B
+  io.alu_op    := "b11".U  
 }
-
+    
+is(Opcode.LUI) {
+  io.reg_write := true.B
+  io.alu_src   := true.B
+  io.alu_op    := "b11".U
+}
 is(Opcode.AUIPC) {
   io.reg_write := true.B
   io.alu_src   := true.B
-  io.alu_op    := "b11".U   // special code for U-type
+  io.alu_op    := "b11".U
+}
 }
 
   }
-}
+
