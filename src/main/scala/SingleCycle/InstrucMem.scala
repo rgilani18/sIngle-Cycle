@@ -14,7 +14,7 @@ class InstrucMem extends Module{
 
     })
     val inst_mem=Mem(1024,UInt(32.W))
-    loadMemoryFromFile(inst_mem,"/home/rgilani/Scala-Chisel-Learning-Journey/src/main/scala/SingleCycle/xyz.txt")
+    loadMemoryFromFile(inst_mem,"/home/rgilani/singlecycle/src/main/scala/SingleCycle/xyz.txt")
 
     io.inst:=inst_mem.read(io.addr >> 2)
 

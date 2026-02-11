@@ -20,11 +20,9 @@ class DataMem(params: Parameters) extends Module {
   read_data := 0.U
 
   // Memory Operations
-  when(io.wr_en) {
-    memory.write(io.addr, io.data_in)
-  } .otherwise {
-    read_data := memory.read(io.addr)
-  }
-
+  read_data := memory.read(io.addr)
+when(io.wr_en) {
+  memory.write(io.addr, io.data_in)
+}
   io.data_out := read_data
 }

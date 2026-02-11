@@ -26,6 +26,10 @@ class ControlUnit extends Module {
     val branch      = Output(Bool())
     val jump        = Output(Bool())
     val alu_op      = Output(UInt(2.W))
+    val lui   = Output(Bool())
+    val auipc = Output(Bool())
+
+
   })
 
  
@@ -37,6 +41,9 @@ class ControlUnit extends Module {
   io.branch     := false.B
   io.jump       := false.B
   io.alu_op     := 0.U(2.W)
+  io.lui   := false.B
+  io.auipc := false.B
+
 
   
   switch(io.opcode) {
@@ -74,26 +81,27 @@ class ControlUnit extends Module {
     is(Opcode.JAL) {
       io.reg_write := true.B
       io.jump      := true.B
-      io.alu_op    := "b00".U
+      io.alu_op    := "b11".U
     }
-
     is(Opcode.JALR) { 
-      io.reg_write := true.B
-      io.alu_src   := true.B
-      io.jump      := true.B
-      io.alu_op    := "b00".U
-    }
-    is(Opcode.LUI) {
   io.reg_write := true.B
   io.alu_src   := true.B
-  io.alu_op    := "b11".U   // special code for U-type
+  io.jump      := true.B
+  io.alu_op    := "b11".U  
+}
+    
+is(Opcode.LUI) {
+  io.reg_write := true.B
+  io.lui       := true.B   
 }
 
 is(Opcode.AUIPC) {
   io.reg_write := true.B
-  io.alu_src   := true.B
-  io.alu_op    := "b11".U   // special code for U-type
+  io.auipc     := true.B   
+  io.alu_src   := true.B   
+  io.alu_op    := "b00".U  
+}
 }
 
   }
-}
+
