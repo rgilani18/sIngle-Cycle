@@ -15,9 +15,9 @@ class AluControl extends Module {
   // Default output
   io.aluCtrl := ALU_XXX
 
-  // ============================================
+  
   // ALU CONTROL LOGIC
-  // ============================================
+  
   
   when(io.aluOp === 0.U) {
     // Load/Store → ADD (to calculate memory address)

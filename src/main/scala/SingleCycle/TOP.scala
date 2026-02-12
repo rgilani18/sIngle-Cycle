@@ -11,9 +11,9 @@ class TOP extends Module {
     
   })
 
-// --------------------------------------------
+
 // 1. MODULE INSTANTIATION
-// --------------------------------------------
+
 val pc        = Module(new Pc)
 val imem      = Module(new InstrucMem)
 val control   = Module(new ControlUnit)
@@ -25,30 +25,29 @@ val branchCtl = Module(new BranchControl)
 val dmem      = Module(new DataMem(Parameters(32, 32)))
 val jalr      = Module(new JALR)
 
-// --------------------------------------------
+
 // 2. INSTRUCTION FETCH
-// --------------------------------------------
+
 imem.io.addr := pc.io.pc_out
 val instruction = imem.io.inst
 io.pc_out := pc.io.pc_out
 
-// --------------------------------------------
 // 3. CONTROL UNIT
-// --------------------------------------------
+
 control.io.opcode := instruction(6,0)
 
-// --------------------------------------------
+
 // 4. REGISTER FILE
-// --------------------------------------------
+
 regFile.io.read_reg_1 := instruction(19,15)
 regFile.io.read_reg_2 := instruction(24,20)
 regFile.io.des_reg    := instruction(11,7)
 regFile.io.reg_write  := control.io.reg_write
 io.reg_out := regFile.io.read_data_1
 
-// --------------------------------------------
+
 // 5. IMMEDIATE GENERATOR
-// --------------------------------------------
+
 immGen.io.instr := instruction
 immGen.io.pc    := pc.io.pc_out
 
@@ -69,9 +68,8 @@ AluCtrl.io.funct3 := instruction(14,12)
 AluCtrl.io.funct7 := instruction(31,25)   
 AluCtrl.io.opcode := instruction(6,0)
 
-// --------------------------------------------
 // 7. ALU INPUTS
-// --------------------------------------------
+
 val alu_in2 = Mux(control.io.alu_src, imm_val, regFile.io.read_data_2)
 
 // CORRECT: Use the Opcode object you already created!
@@ -81,17 +79,17 @@ alu.io.alu_Op := AluCtrl.io.aluCtrl
 alu.io.pc := pc.io.pc_out
 io.alu_out := alu.io.out
 
-// --------------------------------------------
+
 // 8. DATA MEMORY
-// --------------------------------------------
+
 dmem.io.addr    := alu.io.out
 dmem.io.data_in := regFile.io.read_data_2
 dmem.io.wr_en   := control.io.mem_write
 
 
-// --------------------------------------------
+
 // 9. WRITE-BACK (Updated for LUI and JAL/JALR)
-// --------------------------------------------
+
 val write_back = MuxCase(alu.io.out, Seq(
     (control.io.mem_to_reg) -> dmem.io.data_out,
     (instruction(6,0) === "b0110111".U) -> imm_val,    
@@ -100,15 +98,15 @@ val write_back = MuxCase(alu.io.out, Seq(
 
 regFile.io.write_data := write_back
 
-// --------------------------------------------
+
 // 10. JALR MODULE CONNECTION
-// --------------------------------------------
+
 jalr.io.rs1     := regFile.io.read_data_1
 jalr.io.immd_se := immGen.io.iimmd_se
 
-// --------------------------------------------
+
 // 11. BRANCH CONTROL + NEXT PC
-// --------------------------------------------
+
 branchCtl.io.fnct3  := instruction(14,12)
 branchCtl.io.branch := control.io.branch
 branchCtl.io.arg_x  := regFile.io.read_data_1
