@@ -30,8 +30,13 @@ class IMME extends Module {
   // SB-type: bits [31 | 7 | 30:25 | 11:8 | 0]
   io.sbimmd_se := Cat(Fill(19, io.instr(31)), io.instr(31), io.instr(7),
                       io.instr(30,25), io.instr(11,8), 0.U(1.W))
+<<<<<<< HEAD
   io.uimmd_se := Cat(io.instr(31, 12), Fill(12, 0.U))
   
+=======
+  io.uimmd_se := io.instr(31, 12)
+
+>>>>>>> 8396087d2b87e69fdee8f371132dbd739b828edb
   // UJ-type: bits [31 | 19:12 | 20 | 30:21 | 0]
   io.ujimmd_se := Cat(
     Fill(11, io.instr(31)),

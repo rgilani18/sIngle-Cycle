@@ -92,14 +92,23 @@ class ControlUnit extends Module {
     
 is(Opcode.LUI) {
   io.reg_write := true.B
+<<<<<<< HEAD
   io.lui       := true.B   
+=======
+  io.alu_src   := true.B
+  io.alu_op    := "b11".U
+>>>>>>> 8396087d2b87e69fdee8f371132dbd739b828edb
 }
-
 is(Opcode.AUIPC) {
   io.reg_write := true.B
+<<<<<<< HEAD
   io.auipc     := true.B   
   io.alu_src   := true.B   
   io.alu_op    := "b00".U  
+=======
+  io.alu_src   := true.B
+  io.alu_op    := "b11".U
+>>>>>>> 8396087d2b87e69fdee8f371132dbd739b828edb
 }
 }
 

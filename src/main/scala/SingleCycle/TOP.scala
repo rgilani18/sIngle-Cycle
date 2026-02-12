@@ -11,7 +11,6 @@ class TOP extends Module {
     
   })
 
-
 // 1. MODULE INSTANTIATION
 
 val pc        = Module(new Pc)
@@ -24,7 +23,6 @@ val AluCtrl   = Module(new AluControl)
 val branchCtl = Module(new BranchControl)
 val dmem      = Module(new DataMem(Parameters(32, 32)))
 val jalr      = Module(new JALR)
-
 
 // 2. INSTRUCTION FETCH
 
